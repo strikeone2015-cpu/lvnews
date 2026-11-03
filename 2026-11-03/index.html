@@ -1,0 +1,434 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LV News Ежедневный 3 ноября</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: «Телеэфир» — сайт как экран новостного канала: студийная шапка с часами, главный сюжет во весь экран с титрами, белая бегущая строка, дальше сюжеты-«выпуски» с тайм-кодами по ходу дня */
+:root{
+  --bg:#f2eff1; --panel:#ffffff; --ink:#15121a; --muted:#6c6370; --line:#e3dce1;
+  --rasp:#d1145a; --rasp-d:#8e0b3c; --studio:#0d0b12; --on-studio:#f6f1f4; --studio-muted:#a49aa7; --alert:#ff2b2b; --cyan:#2fd3e8;
+  --f-tv:"Oswald","Arial Narrow",Arial,sans-serif; --f-body:"Manrope","Segoe UI",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,.84,.24,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d13;--panel:#18151d;--ink:#f2edf1;--muted:#a69ca9;--line:#2a2530;--rasp:#ff3d86;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0d13;--panel:#18151d;--ink:#f2edf1;--muted:#a69ca9;--line:#2a2530;--rasp:#ff3d86;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--studio)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--f-tv);font-weight:700;margin:0;line-height:1.05;text-transform:uppercase;text-wrap:balance;letter-spacing:.005em}
+p{margin:0}
+
+/* Студийная шапка */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:var(--studio);color:var(--on-studio);border-bottom:3px solid var(--rasp)}
+.bar .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.ch{display:flex;align-items:center;gap:10px;flex:none;text-decoration:none;color:inherit}
+.ch b{font-family:var(--f-tv);font-size:20px;background:var(--rasp);padding:3px 10px;letter-spacing:.04em}
+.ch span{font-family:var(--f-tv);font-size:18px;letter-spacing:.06em}
+.ch small{font-family:var(--f-mono);font-size:11px;color:var(--studio-muted)}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:#cfc6d2;text-decoration:none;font-family:var(--f-tv);font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:4px;transition:background .3s,color .3s}
+.nav a:hover,.nav a.on{background:rgba(255,61,134,.18);color:#fff}
+.clock{flex:none;font-family:var(--f-mono);font-size:13px;display:flex;gap:8px;align-items:center}
+.clock i{width:8px;height:8px;border-radius:50%;background:var(--alert);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* Главный сюжет */
+.screen{position:relative;background:#000;color:#fff;overflow:hidden;isolation:isolate}
+.screen .vid{position:absolute;inset:0;z-index:-2}
+.screen .vid img{width:100%;height:100%;object-fit:cover}
+.screen::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.05) 35%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.9)),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+.screen .wrap{min-height:clamp(440px,64vw,680px);display:flex;flex-direction:column;justify-content:space-between;padding-block:22px 34px}
+.osd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-family:var(--f-mono);font-size:12px}
+.osd .live{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);padding:6px 10px;letter-spacing:.1em}
+.osd .live i{width:9px;height:9px;border-radius:50%;background:var(--alert);animation:blink 1s steps(2) infinite}
+.osd .date{background:rgba(0,0,0,.55);padding:6px 10px;text-align:right}
+.lower{max-width:900px;display:grid;gap:0;opacity:0;transform:translateX(-40px);animation:slide .9s .3s var(--ease) forwards}
+@keyframes slide{to{opacity:1;transform:none}}
+.lower .tag{justify-self:start;background:#fff;color:var(--rasp-d);font-family:var(--f-tv);font-weight:700;font-size:14px;letter-spacing:.14em;padding:4px 12px}
+.lower h1{background:linear-gradient(90deg,var(--rasp),var(--rasp-d));padding:10px 16px;font-size:clamp(26px,4.4vw,58px);line-height:1.02}
+.lower .sub{background:rgba(10,8,14,.88);padding:10px 16px;font-size:clamp(15px,1.6vw,18px);color:#eee4ea}
+
+/* Бегущая строка */
+.tick{background:#fff;color:#111;display:flex;align-items:stretch;overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line)}
+.tick b{flex:none;background:var(--rasp);color:#fff;font-family:var(--f-tv);font-size:16px;letter-spacing:.1em;padding:12px 16px;display:flex;align-items:center;z-index:1}
+.tick .track{display:inline-flex;animation:tick 42s linear infinite;will-change:transform}
+.tick span{font-family:var(--f-tv);font-size:17px;letter-spacing:.03em;padding:12px 20px;display:inline-flex;align-items:center;gap:20px;text-transform:uppercase}
+.tick span::after{content:"";width:7px;height:7px;background:var(--rasp);transform:rotate(45deg)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Сводка дня */
+.brief{padding-block:44px 10px}
+.brief-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bcard{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--rasp);padding:14px 16px;display:grid;gap:6px;text-decoration:none;color:inherit;transition:transform .35s var(--ease),box-shadow .35s}
+.bcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.4)}
+.bcard time{font-family:var(--f-mono);font-size:12px;color:var(--rasp);font-weight:700}
+.bcard b{font-family:var(--f-tv);font-size:19px;text-transform:uppercase;line-height:1.15}
+.bcard span{font-size:14px;color:var(--muted);line-height:1.45}
+
+/* Сюжет */
+.seg{padding-block:70px 0}
+.seg-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-bottom:26px}
+.tc{font-family:var(--f-mono);font-weight:700;font-size:13px;background:var(--studio);color:var(--on-studio);padding:6px 10px;white-space:nowrap}
+.tc em{font-style:normal;color:#ff6fa3}
+.seg-head h2{font-size:clamp(28px,4vw,52px)}
+.seg-head h2 em{font-style:normal;color:var(--rasp)}
+.seg-head p{margin-top:10px;color:var(--muted);font-size:clamp(17px,1.7vw,20px);max-width:62ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.text{display:grid;gap:16px;max-width:66ch}
+.text strong{color:var(--rasp);font-weight:700}
+
+/* Кадр как телемонитор */
+.mon{position:relative;margin:0;background:#000;cursor:zoom-in;overflow:hidden}
+.mon img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111;transition:transform 1s var(--ease)}
+.mon:hover img{transform:scale(1.04)}
+.mon .chip{position:absolute;top:10px;left:10px;z-index:2;font-family:var(--f-mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--rasp);padding:3px 8px;display:flex;gap:6px;align-items:center}
+.mon .chip i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1s steps(2) infinite}
+.mon .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:13px;line-height:1.4;padding:28px 12px 10px}
+.mons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.mons .wide{grid-column:1/-1}
+.mons .wide img{aspect-ratio:21/9}
+
+/* Цитата */
+.quote{margin:34px 0 0;background:var(--studio);color:var(--on-studio);padding:clamp(22px,4vw,44px);position:relative;overflow:hidden}
+.quote::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--rasp)}
+.quote .q1{font-family:var(--f-mono);font-size:13px;color:var(--studio-muted);letter-spacing:.06em}
+.quote .q1 b{color:#ff6fa3}
+.quote p.big{font-family:var(--f-tv);font-weight:700;font-size:clamp(28px,4.6vw,62px);line-height:1.02;text-transform:uppercase;margin-top:10px}
+.quote p.big span{color:#ff6fa3}
+.quote small{display:block;margin-top:14px;font-family:var(--f-mono);font-size:12px;color:var(--studio-muted)}
+
+/* Вопросы похитителей */
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.qq{background:var(--panel);border:1px solid var(--line);padding:16px 18px;display:grid;gap:6px}
+.qq b{font-family:var(--f-mono);font-size:11px;color:var(--rasp);letter-spacing:.08em}
+.qq p{font-weight:600}
+.qq span{font-size:14px;color:var(--muted)}
+
+/* Хронометраж */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:26px;border:1px solid var(--line);background:var(--panel)}
+.step{padding:18px;border-left:1px solid var(--line);display:grid;gap:6px;align-content:start;position:relative}
+.step:first-child{border-left:0}
+.step::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--rasp);transform-origin:0 50%;transform:scaleX(0);transition:transform .8s var(--ease)}
+.steps.in .step::before{transform:none}
+.steps.in .step:nth-child(2)::before{transition-delay:.25s}.steps.in .step:nth-child(3)::before{transition-delay:.5s}.steps.in .step:nth-child(4)::before{transition-delay:.75s}
+.step em{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--rasp);font-weight:700}
+.step b{font-family:var(--f-tv);font-size:18px;text-transform:uppercase;line-height:1.15}
+.step span{font-size:14px;color:var(--muted);line-height:1.45}
+
+/* Розыск */
+.wanted{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0;margin-top:26px;background:var(--studio);color:var(--on-studio);overflow:hidden;position:relative}
+.wanted .pic{background:repeating-linear-gradient(45deg,#1b1620 0 14px,#221c28 14px 28px);display:grid;place-items:center;min-height:280px;position:relative}
+.wanted .pic b{font-family:var(--f-tv);font-size:clamp(90px,14vw,170px);color:rgba(255,61,134,.85);line-height:1}
+.wanted .pic small{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:var(--f-mono);font-size:11px;color:var(--studio-muted);letter-spacing:.12em}
+.wanted .info{padding:clamp(20px,3.4vw,40px);display:grid;gap:12px;align-content:center}
+.wanted .stamp{justify-self:start;font-family:var(--f-tv);font-size:15px;letter-spacing:.16em;background:var(--alert);color:#fff;padding:5px 12px;animation:pulseW 1.6s ease-in-out infinite}
+@keyframes pulseW{50%{box-shadow:0 0 0 8px rgba(255,43,43,0)}0%{box-shadow:0 0 0 0 rgba(255,43,43,.6)}}
+.wanted h3{font-size:clamp(30px,4.6vw,58px)}
+.wanted dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+.wanted dt{font-family:var(--f-mono);font-size:11px;color:var(--studio-muted);text-transform:uppercase;letter-spacing:.08em;padding-top:3px}
+.wanted dd{margin:0}
+.wanted .call{font-family:var(--f-mono);font-size:13px;color:#ff9cc2}
+
+/* Колонка */
+.col{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,4vw,48px);align-items:start}
+.sign{display:flex;gap:14px;align-items:center;margin-top:6px}
+.sign i{width:48px;height:48px;border-radius:50%;background:var(--rasp);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--f-tv);font-size:18px}
+.sign b{display:block;font-family:var(--f-tv);font-size:18px;text-transform:uppercase}
+.sign small{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.promo{background:var(--rasp);color:#fff;padding:22px;display:grid;gap:10px}
+.promo b{font-family:var(--f-tv);font-size:26px;text-transform:uppercase;line-height:1.05}
+.promo span{font-size:15px;color:#ffe2ec}
+.promo .num{font-family:var(--f-mono);font-size:14px;background:#fff;color:var(--rasp);justify-self:start;padding:6px 12px;font-weight:700}
+
+
+/* Стенограмма */
+.log{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--rasp);padding:clamp(16px,3vw,28px);display:grid;gap:10px;font-size:16px}
+.log-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:6px}
+.log-head b{font-family:var(--f-tv);font-size:22px;letter-spacing:.08em;color:var(--rasp)}
+.log-head span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.log p{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px dashed var(--line)}
+.log p em{font-style:normal;font-family:var(--f-mono);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding-top:3px;color:var(--ink)}
+.log p.x em{color:var(--muted)}
+.log p.hl{background:var(--rasp);color:#fff;padding:12px 14px;border:0;font-weight:700;font-size:18px}
+.log p.hl em{color:#fff}
+.js .log p{opacity:0;transform:translateX(-14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.js .log.in p{opacity:1;transform:none}
+.js .log.in p:nth-of-type(1){transition-delay:0.07s}.js .log.in p:nth-of-type(2){transition-delay:0.14s}.js .log.in p:nth-of-type(3){transition-delay:0.21s}.js .log.in p:nth-of-type(4){transition-delay:0.28s}.js .log.in p:nth-of-type(5){transition-delay:0.35s}.js .log.in p:nth-of-type(6){transition-delay:0.42s}.js .log.in p:nth-of-type(7){transition-delay:0.49s}.js .log.in p:nth-of-type(8){transition-delay:0.56s}.js .log.in p:nth-of-type(9){transition-delay:0.63s}.js .log.in p:nth-of-type(10){transition-delay:0.70s}.js .log.in p:nth-of-type(11){transition-delay:0.77s}.js .log.in p:nth-of-type(12){transition-delay:0.84s}.js .log.in p:nth-of-type(13){transition-delay:0.91s}.js .log.in p:nth-of-type(14){transition-delay:0.98s}
+@media (max-width:560px){.log p{grid-template-columns:minmax(0,1fr);gap:2px}}
+footer{margin-top:90px;background:var(--studio);color:var(--studio-muted)}
+footer .wrap{padding-block:26px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;font-family:var(--f-mono);font-size:12px}
+footer b{color:var(--on-studio)}
+
+/* Появление */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+/* Лайтбокс */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,5,9,.94);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));opacity:0;pointer-events:none;transition:opacity .35s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb figure{margin:0;display:grid;gap:10px;max-width:min(1200px,100%)}
+.lb img{max-height:80vh;width:auto;margin:0 auto}
+.lb figcaption{color:#eee;text-align:center;font-size:14px}
+.lb button{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+a:focus-visible,.mon:focus-visible,button:focus-visible{outline:2px solid var(--rasp);outline-offset:3px}
+.offscreen,.offscreen *{animation-play-state:paused!important}
+html,body{overflow-anchor:none}
+
+@media (max-width:900px){
+  .brief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two,.col,.wanted{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:nth-child(3){border-left:0}.step:nth-child(n+3){border-top:1px solid var(--line)}
+  .mons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qs{grid-template-columns:minmax(0,1fr)}
+  .clock span{display:none}
+}
+@media (max-width:560px){
+  .brief-grid,.steps,.mons{grid-template-columns:minmax(0,1fr)}
+  .step{border-left:0;border-top:1px solid var(--line)}.step:first-child{border-top:0}
+  .seg-head{grid-template-columns:minmax(0,1fr)}.tc{justify-self:start}
+  .ch small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.lower{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="ch" href="#top"><b>LV NEWS</b><span>103.3</span><small>ЕЖЕДНЕВНЫЙ</small></a>
+    <nav class="nav" aria-label="Сюжеты">
+      <a href="#shturm">Штурм офиса</a><a href="#zalozhnik">Директор</a><a href="#voprosy">Вопросы</a><a href="#peregovory">Переговоры</a><a href="#hrt">Штурм HRT</a><a href="#dopros">Допрос</a><a href="#rozysk">Розыск</a><a href="#kolonka">Колонка</a>
+    </nav>
+    <span class="clock"><i></i><span>LIVE</span> <b id="clk">19:00</b></span>
+  </div>
+</header>
+
+<main id="top">
+<section class="screen">
+  <div class="vid"><img src="i/siege_p.jpg" data-gif="siege.gif" alt=""></div>
+  <div class="wrap">
+    <div class="osd"><span class="live"><i></i>СРОЧНО · ЭФИР</span><span class="date">Ежедневный выпуск<br>Вторник, 3 ноября 2026</span></div>
+    <div class="lower">
+      <span class="tag">ГЛАВНОЕ ЗА СУТКИ</span>
+      <h1>Директора ФБР похитили люди в полицейской форме</h1>
+      <p class="sub">Штурм офиса Бюро, похищение Льюиса Армстронга, переговоры на K.A.C.C. и ответный удар HRT. Похитители оказались офицерами LVPD. Шериф в розыске.</p>
+    </div>
+  </div>
+</section>
+
+<div class="tick" aria-label="Коротко">
+  <b>НОВОСТИ</b>
+  <div class="track">
+    <span>Люди в полицейской форме штурмовали офис ФБР</span><span>Директор Льюис Армстронг похищен</span><span>«На коленях — только перед Аллахом»</span><span>Армстронг: губернатор жив и пошёл на сделку</span><span>HRT накрыло K.A.C.C.</span><span>Задержаны 2 офицера LVPD</span><span>Шериф LVPD в розыске</span>
+    <span aria-hidden="true">Люди в полицейской форме штурмовали офис ФБР</span><span aria-hidden="true">Директор Льюис Армстронг похищен</span><span aria-hidden="true">«На коленях — только перед Аллахом»</span><span aria-hidden="true">Армстронг: губернатор жив и пошёл на сделку</span><span aria-hidden="true">HRT накрыло K.A.C.C.</span><span aria-hidden="true">Задержаны 2 офицера LVPD</span><span aria-hidden="true">Шериф LVPD в розыске</span>
+  </div>
+</div>
+
+<section class="brief wrap">
+  <div class="brief-grid">
+    <a class="bcard rv" href="#shturm"><time>19:26</time><b>Осада офиса ФБР</b><span>Броневики, SWAT и снайперы на крыше Бюро в Сан-Фиерро.</span></a>
+    <a class="bcard rv" href="#zalozhnik"><time>19:30</time><b>Директор под стволами</b><span>«На колени поставьте его». Армстронг не встал.</span></a>
+    <a class="bcard rv" href="#peregovory"><time>20:10</time><b>Переговоры на K.A.C.C.</b><span>Переговорщик Бюро забрал директора живым.</span></a>
+    <a class="bcard rv" href="#hrt"><time>20:43</time><b>Штурм HRT</b><span>Двое похитителей задержаны. Это офицеры LVPD.</span></a>
+  </div>
+</section>
+
+<section class="seg wrap" id="shturm">
+  <div class="seg-head rv"><span class="tc">19:26 <em>●</em> СЮЖЕТ 1</span><div><h2>Люди в форме полиции <em>берут офис ФБР</em></h2><p>Вечером 2 ноября к зданию Бюро в Сан-Фиерро стянулись полицейские броневики. Только приехали они не на помощь.</p></div></div>
+  <div class="two">
+    <div class="text rv">
+      <p>Около половины восьмого вечера улицу у офиса ФБР перекрыли полицейский броневик, пикапы SWAT и машины без опознавательных знаков. Над зданием завис боевой вертолёт. Одна машина загорелась прямо у шлагбаума, на крыше заняли позиции стрелки.</p>
+      <p>Вооружённые люди в полицейской форме, шлемах и масках вошли в здание. Агенты Бюро оказались под прицелом прямо в коридорах, а один из захватчиков сел за компьютер и начал взламывать базу данных ФБР.</p>
+    </div>
+    <figure class="mon rv" tabindex="0"><span class="chip"><i></i>GIF</span><img src="i/siege_p.jpg" data-gif="siege.gif" alt="Полицейские машины у офиса ФБР, одна горит"><figcaption class="cap">У офиса ФБР: мигалки, горящая машина, стрелки на крыше.</figcaption></figure>
+  </div>
+  <div class="mons">
+    <figure class="mon wide rv" tabindex="0"><img src="i/roof.jpg" alt="Стрелки на крыше здания ФБР"><figcaption class="cap">Крыша Бюро занята вооружёнными людьми.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><img src="i/cars.jpg" alt="Полицейский броневик и пикапы SWAT перекрыли улицу"><figcaption class="cap">Улицу перекрыли броневик POLICE и пикапы S.W.A.T.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><img src="i/apache.jpg" alt="Боевой вертолёт над зданием"><figcaption class="cap">Над офисом — боевой вертолёт.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><img src="i/corridor.jpg" alt="Боец в маске держит под прицелом агента ФБР в коридоре"><figcaption class="cap">Коридор Бюро: агент под прицелом.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><span class="chip"><i></i>GIF</span><img src="i/office_p.jpg" data-gif="office.gif" alt="Вооружённые люди входят в кабинет директора"><figcaption class="cap">Через прицел: захватчики входят в кабинет директора.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><span class="chip"><i></i>GIF</span><img src="i/base_p.jpg" data-gif="base.gif" alt="Захватчик за компьютером ФБР взламывает базу"><figcaption class="cap">«Получение доступа к базе»: захватчики лезут в базу ФБР.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><img src="i/demil.jpg" alt="Захватчики окружили стол директора"><figcaption class="cap">«Мы пришли сюда с целью демилитаризации».</figcaption></figure>
+  </div>
+</section>
+
+<section class="seg wrap" id="zalozhnik">
+  <div class="seg-head rv"><span class="tc">19:30 <em>●</em> СЮЖЕТ 2</span><div><h2>Директор Армстронг <em>не встал на колени</em></h2><p>Захватчики окружили Льюиса Армстронга в его кабинете. Ему угрожали, приставили пистолет ко лбу и потребовали опуститься на колени.</p></div></div>
+  <div class="quote rv">
+    <p class="q1">Захватчики: <b>«На колени поставьте его!»</b></p>
+    <p class="big">«На коленях я стою <span>только перед Аллахом»</span></p>
+    <small>Директор ФБР Льюис Армстронг, в кольце вооружённых людей</small>
+  </div>
+  <div class="mons">
+    <figure class="mon rv" tabindex="0"><span class="chip"><i></i>GIF</span><img src="i/kneel_p.jpg" data-gif="kneel.gif" alt="Захватчики окружают директора за его столом"><figcaption class="cap">Кольцо сжимается вокруг стола директора.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><img src="i/kneel_s.jpg" alt="Захватчик требует поставить директора на колени"><figcaption class="cap">«На колени поставьте его».</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><img src="i/gun.jpg" alt="Пистолет у лба директора"><figcaption class="cap">Пистолет у лба Армстронга. Директор поднимает руки.</figcaption></figure>
+  </div>
+  <div class="log rv" id="log">
+    <div class="log-head"><b>СТЕНОГРАММА</b><span>Кабинет директора ФБР · 2 ноября · по кадрам с места</span></div>
+    <p><em>Армстронг</em>С какой целью вломились сюда?</p>
+    <p class="x"><em>Захватчик</em>Мы пришли сюда с целью демилитаризации. Ты будешь отвечать сейчас на все вопросы.</p>
+    <p><em>Армстронг</em>Что за маскарад?</p>
+    <p class="x"><em>Захватчик</em>Я убью тебя и всю твою семью.</p>
+    <p class="x"><em>Захватчик</em>Лучше сядь, потому что будет тебе плохо.</p>
+    <p><em>Армстронг</em>Дожились.</p>
+    <p class="x"><em>Захватчик</em>Я сюда пришёл за справедливостью. Мы больше не будем собаками FBI.</p>
+    <p><em>Армстронг</em>Я вижу журналюшку.</p>
+    <p class="x"><em>Захватчик</em>Где бывший губернатор штата? Вы увели на допрос губернатора!</p>
+    <p><em>Армстронг</em>Я до сих пор не услышал нормального вопроса.</p>
+    <p class="x"><em>Захватчик</em>Мне нечего терять, все мои солдаты…</p>
+    <p class="x"><em>Захватчик</em>На колени поставьте его!</p>
+    <p class="hl"><em>Армстронг</em>На коленях — только перед Аллахом.</p>
+    <p class="x"><em>Захватчик</em>Выходим с офиса. В гараж, на крышу? На улицу?</p>
+  </div>
+  <div class="two" style="margin-top:28px">
+    <div class="text rv">
+      <p>Директора вывели из кабинета под конвоем. В холле его прикрывали щитами POLICE, на улице ждали машины. Армстронга посадили в колонну на глазах у его же агентов.</p>
+      <p>Колонна ушла от здания, агенты Бюро бросились в погоню по улицам города.</p>
+    </div>
+    <figure class="mon rv" tabindex="0"><span class="chip"><i></i>GIF</span><img src="i/escort_p.jpg" data-gif="escort.gif" alt="Директора ведут по коридорам к лифтам"><figcaption class="cap">Директора ведут по коридорам Бюро к выходу.</figcaption></figure>
+  </div>
+  <div class="mons">
+    <figure class="mon rv" tabindex="0"><img src="i/exit.jpg" alt="Холл ФБР: колонна захватчиков с директором"><figcaption class="cap">Холл Бюро: «В гараж, на крышу? На улицу?»</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><img src="i/barrier.jpg" alt="Директора выводят мимо шлагбаума"><figcaption class="cap">Армстронга выводят за шлагбаум.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><span class="chip"><i></i>GIF</span><img src="i/chase_p.jpg" data-gif="chase.gif" alt="Погоня по улицам"><figcaption class="cap">Погоня: агенты идут следом за колонной.</figcaption></figure>
+  </div>
+</section>
+
+<section class="seg wrap" id="voprosy">
+  <div class="seg-head rv"><span class="tc">20:10 <em>●</em> СЮЖЕТ 3</span><div><h2>Похитители задали <em>наши вопросы</em>. Директор ответил</h2><p>Те самые вопросы, от которых Бюро уходило в прошлом выпуске LV News, прозвучали под дулом автомата. И впервые на них прозвучал ответ.</p></div></div>
+  <div class="qs">
+    <div class="qq rv"><b>ВОПРОС</b><p>Где бывший губернатор штата?</p><span><strong>Армстронг:</strong> «Губернатор жив. Он пошёл на сделку. И сейчас находится в засекреченной локации».</span></div>
+    <div class="qq rv"><b>ВОПРОС</b><p>Почему на пост губернатора встал бывший оперативник спецотряда HRT, который был в штурме?</p><span>Прямого ответа директор не дал.</span></div>
+    <div class="qq rv"><b>ВОПРОС</b><p>Стояло ли ФБР за событиями на митинге?</p><span>Вопрос прозвучал на K.A.C.C. в 20:11.</span></div>
+    <div class="qq rv"><b>УГРОЗА</b><p>«А если мы тебе начнём пробивать по одной конечности?»</p><span><strong>Армстронг:</strong> «Послушай…»</span></div>
+  </div>
+  <figure class="mon rv" style="margin-top:22px;cursor:zoom-in" tabindex="0"><img src="i/chat.jpg" alt="Лог разговора на K.A.C.C.: губернатор жив, пошёл на сделку" style="aspect-ratio:auto"><figcaption class="cap">K.A.C.C., 20:10–20:11: «Губернатор жив», «Он пошёл на сделку», «И сейчас находится в засекреченной локации».</figcaption></figure>
+  <p class="text rv" style="margin-top:22px;max-width:72ch">Главная новость дня спрятана в этой переписке: бывший губернатор, пропавший после допроса в ФБР, по словам директора Бюро, жив и сотрудничает со следствием. Задавать вопросы журналисты будут и дальше, но словами, в эфире и на страницах газеты. Те, кто взял в руки оружие и похитил человека, к прессе отношения не имеют.</p>
+</section>
+
+<section class="seg wrap" id="peregovory">
+  <div class="seg-head rv"><span class="tc">20:10 <em>●</em> СЮЖЕТ 4</span><div><h2>Переговорщик Бюро <em>забирает директора</em></h2><p>Похитители увезли Армстронга на склад военного топливного депо K.A.C.C. в Лас-Вентурасе. Туда же приехал переговорщик ФБР. Камера LV News была на месте.</p></div></div>
+  <div class="two">
+    <div class="text rv">
+      <p>Директора держали между контейнерами в окружении вооружённых людей со щитами. Агент-переговорщик в чёрном костюме вышел к похитителям без оружия в руках, принял требования и передал их по цепочке. Похитителям передали кейс.</p>
+      <p>Переговоры закончились тем, ради чего они и ведутся: переговорщик уехал с K.A.C.C. вместе с директором. Глава Бюро снова оказался у своих, живым и без единой царапины.</p>
+    </div>
+    <figure class="mon rv" tabindex="0"><span class="chip"><i></i>GIF</span><img src="i/hold_p.jpg" data-gif="hold.gif" alt="Директор ФБР в окружении похитителей на складе"><figcaption class="cap">Эксклюзив LV News: Армстронг в руках похитителей на K.A.C.C.</figcaption></figure>
+  </div>
+  <div class="mons">
+    <figure class="mon rv" tabindex="0"><span class="chip"><i></i>GIF</span><img src="i/deal_p.jpg" data-gif="deal.gif" alt="Переговорщица ФБР среди похитителей"><figcaption class="cap">Переговорщик Бюро среди похитителей.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><img src="i/kacc.jpg" alt="Парковка у входа K.A.C.C."><figcaption class="cap">Вход K.A.C.C. Military Aviation Fuel Depot.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><img src="i/led.jpg" alt="Директора ведут среди людей со щитами"><figcaption class="cap">Директора ведут среди людей со щитами POLICE.</figcaption></figure>
+  </div>
+</section>
+
+<section class="seg wrap" id="hrt">
+  <div class="seg-head rv"><span class="tc">20:43 <em>●</em> СЮЖЕТ 5</span><div><h2>HRT заходит <em>на K.A.C.C.</em></h2><p>Как только директор был в безопасности, Бюро ударило в ответ.</p></div></div>
+  <div class="mons">
+    <figure class="mon wide rv" tabindex="0"><span class="chip"><i></i>GIF</span><img src="i/hrt_p.jpg" data-gif="hrt.gif" alt="Вертолёт высаживает бойцов HRT на контейнеры"><figcaption class="cap">Вертолёт высаживает бойцов HRT прямо на контейнеры.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><img src="i/hrt_wh.jpg" alt="Бойцы HRT на галерее склада"><figcaption class="cap">Галерея склада: HRT продвигается.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><img src="i/hrt_bar.jpg" alt="Бойцы HRT за бетонным блоком"><figcaption class="cap">Бойцы занимают позиции у блоков.</figcaption></figure>
+    <figure class="mon rv" tabindex="0"><img src="i/hrt_in.jpg" alt="Бойцы HRT входят на склад"><figcaption class="cap">Группа входит под навес склада.</figcaption></figure>
+  </div>
+  <div class="text rv" style="margin-top:26px">
+    <p>Спецотряд FBI HRT провёл штурм K.A.C.C. Вертолёт высадил бойцов на крыши контейнеров, другие группы вошли через ворота и складские галереи. Операция прошла быстро. В ходе штурма задержаны <strong>двое участников похищения</strong>.</p>
+  </div>
+  <div class="steps rv">
+    <div class="step"><em>19:26</em><b>Осада офиса</b><span>Люди в форме полиции окружают Бюро.</span></div>
+    <div class="step"><em>19:30</em><b>Захват</b><span>Директора держат под стволами и уводят.</span></div>
+    <div class="step"><em>20:10</em><b>Переговоры</b><span>Переговорщик забирает директора с K.A.C.C.</span></div>
+    <div class="step"><em>20:43</em><b>Штурм HRT</b><span>Двое похитителей задержаны.</span></div>
+  </div>
+</section>
+
+<section class="seg wrap" id="dopros">
+  <div class="seg-head rv"><span class="tc">ПОСЛЕ ШТУРМА <em>●</em> СЮЖЕТ 6</span><div><h2>Задержанные — <em>офицеры LVPD</em></h2><p>На допросе в ФБР стало ясно, кто стоял за похищением.</p></div></div>
+  <div class="two">
+    <figure class="mon rv" tabindex="0"><img src="i/dopros.jpg" alt="Допросная: агент ФБР напротив задержанного в тактической экипировке"><figcaption class="cap">Допросная ФБР: агент Штегер и задержанный в тактической экипировке.</figcaption></figure>
+    <div class="text rv">
+      <p>Оба задержанных оказались действующими <strong>офицерами полиции Лас-Вентураса</strong>. Полицейская форма на похитителях была не маскировкой, а их настоящей службой.</p>
+      <p>В ходе допроса выяснилось главное: инициатива исходила от <strong>шерифа LVPD</strong>. Офицеры действовали по его указанию и под его руководством.</p>
+      <p>«Мы больше не будем собаками FBI», — кричал один из захватчиков в кабинете директора. Теперь, похоже, офицерам придётся объяснять, чьими солдатами они были на самом деле.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seg wrap" id="rozysk">
+  <div class="seg-head rv"><span class="tc">СЕЙЧАС <em>●</em> СЮЖЕТ 7</span><div><h2>Шериф LVPD <em>в розыске</em></h2></div></div>
+  <div class="wanted rv">
+    <div class="pic"><b>?</b><small>МЕСТОНАХОЖДЕНИЕ НЕИЗВЕСТНО</small></div>
+    <div class="info">
+      <span class="stamp">РАЗЫСКИВАЕТСЯ</span>
+      <h3>Шериф полиции Лас-Вентураса</h3>
+      <dl>
+        <dt>Подозрение</dt><dd>Организация нападения на офис ФБР и похищения директора Льюиса Армстронга</dd>
+        <dt>Статус</dt><dd>Пропал, разыскивается ФБР</dd>
+        <dt>Исполнители</dt><dd>Двое офицеров LVPD задержаны</dd>
+      </dl>
+      <p class="call">Знаете, где он? Сообщите в ФБР или позвоните в редакцию: 11-333</p>
+    </div>
+  </div>
+</section>
+
+<section class="seg wrap" id="kolonka">
+  <div class="seg-head rv"><span class="tc">МНЕНИЕ <em>●</em> КОЛОНКА</span><div><h2>FBI — <em>красавчики</em></h2></div></div>
+  <div class="col">
+    <div class="text rv">
+      <p>LV News никогда не боялся задавать Бюро неудобные вопросы. И не перестанет. Но сегодня скажем прямо: FBI красавчики. Вчера Бюро сработало так, как должна работать федеральная служба.</p>
+      <p>Директор Армстронг под стволами не встал на колени и не потерял лица. Переговорщик вернул его живым без единого лишнего выстрела. HRT за полчаса накрыло похитителей и взяло исполнителей. А допрос за один вечер вывел на заказчика.</p>
+      <p>Спорить с Бюро можно и нужно, словами, в эфире и на страницах газеты. Брать заложников нельзя никому, даже людям в полицейской форме. Даже по приказу шерифа.</p>
+      <div class="sign"><i>РР</i><div><b>Рафаель Романов</b><small>Генеральный директор Las Venturas News</small></div></div>
+    </div>
+    <aside class="promo rv">
+      <b>Следите за делом в прямом эфире</b>
+      <span>Новости о розыске шерифа LVPD сразу на волне 103.3 FM. Знаете больше? Звоните.</span>
+      <span class="num">11-333</span>
+    </aside>
+  </div>
+</section>
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <span><b>Las Venturas News</b> · Ежедневный выпуск · 3 ноября 2026</span>
+    <span>Генеральный директор: <b>Рафаель Романов</b></span>
+    <span>Кадры: корреспонденты LV News</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр кадра">
+  <button type="button" id="lbClose" aria-label="Закрыть">×</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,hasIO='IntersectionObserver' in window;
+  document.documentElement.classList.add('js');
+  // Часы
+  var clk=document.getElementById('clk');function t(){var d=new Date();clk.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}t();setInterval(t,15000);
+  var gifs=[].slice.call(document.querySelectorAll('img[data-gif]'));gifs.forEach(function(i){i.dataset.poster=i.getAttribute('src')});
+  if(hasIO){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+    var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('offscreen',!e.isIntersecting)})},{rootMargin:'80px'});
+    document.querySelectorAll('.tick,.screen,.wanted').forEach(function(el){po.observe(el)});
+    var go=new IntersectionObserver(function(es){es.forEach(function(e){var i=e.target;if(e.isIntersecting){if(i.getAttribute('src')!==i.dataset.gif)i.src=i.dataset.gif}else if(i.getAttribute('src')!==i.dataset.poster)i.src=i.dataset.poster})},{rootMargin:'150px'});
+    if(!reduce)gifs.forEach(function(i){go.observe(i)});
+    var links={};document.querySelectorAll('.nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+    var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('on');var a=links[e.target.id];if(a){a.classList.add('on');var n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}}})},{rootMargin:'-40% 0px -55% 0px'});
+    Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)co.observe(s)});
+  } else {document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});gifs.forEach(function(i){i.src=i.dataset.gif})}
+  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap'),last=null;
+  function open(f){var i=f.querySelector('img');img.src=i.dataset.gif||i.getAttribute('src');img.alt=i.alt;var c=f.querySelector('figcaption');cap.textContent=c?c.textContent:'';last=f;lb.classList.add('open');document.getElementById('lbClose').focus()}
+  function close(){lb.classList.remove('open');if(last)last.focus()}
+  document.querySelectorAll('.mon').forEach(function(f){f.addEventListener('click',function(){open(f)});f.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();open(f)}})});
+  lb.addEventListener('click',function(e){if(e.target!==img)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
+</body></html>
