@@ -982,19 +982,19 @@ html.gated,html.gated body{overflow:hidden}
   if(cmp){var rg=cmp.querySelector('.cmp__range');
     rg.addEventListener('input',function(){cmp.style.setProperty('--pos',rg.value+'%');cmp.classList.add('used');});}
 
-  // music: 5% volume, autoplay; if the browser blocks it, start on first interaction
+  // music: 1% volume, autoplay; if the browser blocks it, start on first interaction
   var au=document.getElementById('music'),pl=document.getElementById('player'),pb2=document.getElementById('playBtn'),ic=document.getElementById('playIcon'),hint=document.getElementById('trackHint'),userOff=false;
-  au.volume=0.05;
+  au.volume=0.01;
   au.addEventListener('error',function(){pl.hidden=true;});
   function ui(on){pl.classList.toggle('playing',on);if(on)pl.classList.remove('nudge');ic.setAttribute('d',on?'M4 2.5h3v11H4zm5 0h3v11H9z':'M4 2.5v11l9-5.5z');pb2.setAttribute('aria-label',on?'Выключить музыку':'Включить музыку');hint.textContent=on?'Играет в выпуске':'Нажмите, чтобы включить';}
-  function start(){au.volume=0.05;var p=au.play();if(p&&p.then)p.then(function(){ui(true)}).catch(function(){ui(false);pl.classList.add('nudge')});else ui(true);}
+  function start(){au.volume=0.01;var p=au.play();if(p&&p.then)p.then(function(){ui(true)}).catch(function(){ui(false);pl.classList.add('nudge')});else ui(true);}
   pb2.addEventListener('click',function(e){e.stopPropagation();if(au.paused){userOff=false;start();}else{userOff=true;au.pause();ui(false);}});
   var gate=document.getElementById('gate');
   function openGate(){if(gate.classList.contains('out'))return;gate.classList.add('out');document.documentElement.classList.remove('gated');}
   gate.addEventListener('click',function(){start();openGate();});
   addEventListener('keydown',function(e){if(!gate.classList.contains('out')&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();start();openGate();}});
   // if the browser allows autoplay, skip the gate entirely
-  au.volume=0.05;var tp=au.play();
+  au.volume=0.01;var tp=au.play();
   if(tp&&tp.then){tp.then(function(){ui(true);openGate();}).catch(function(){ui(false);});}else{ui(true);openGate();}
   function first(e){if(e&&e.target&&e.target.closest&&e.target.closest('#player'))return;if(au.paused&&!userOff)start();['pointerdown','keydown','touchend'].forEach(function(t){removeEventListener(t,first,true)});}
   ['pointerdown','keydown','touchend'].forEach(function(t){addEventListener(t,first,true)});
