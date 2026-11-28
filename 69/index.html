@@ -30,8 +30,8 @@
   color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.7;overflow-x:hidden;transition:background .5s ease,color .5s ease;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.7;overflow-x:hidden;overflow-x:clip;transition:background .5s ease,color .5s ease;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--crimson);color:#fff}
@@ -137,8 +137,10 @@ section{scroll-margin-top:80px}
 .pending b{color:var(--gold);font-weight:700}
 
 /* ============ LEAD STORY ============ */
-.lead{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,4vw,60px);align-items:start}
-.lead__media{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3.2}
+.lead{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,48px)}
+.lead__body{max-width:860px;margin:0 auto;width:100%}
+.lead__media{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/8}
+@media (max-width:640px){.lead__media{aspect-ratio:4/3}}
 .lead__media img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .lead__media:hover img{transform:scale(1.09)}
 .lead__media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,7,9,.7),transparent 45%),linear-gradient(135deg,rgba(194,24,91,.25),transparent 50%)}
@@ -335,6 +337,20 @@ footer{margin-top:clamp(72px,10vw,130px);background:#08040600;border-top:1px sol
 .totop svg{width:20px;height:20px}
 .totop:hover{transform:translateY(-3px)}
 
+/* entry gate */
+.gate{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;color:#fff;cursor:pointer;
+  background:radial-gradient(120% 80% at 50% 110%,#ff2d6f 0%,#b0124c 28%,#4a0620 58%,#12040a 85%);transition:opacity .9s ease,visibility .9s}
+.gate.out{opacity:0;visibility:hidden;pointer-events:none}
+.gate__k{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:#f1d9a0}
+.gate__logo{font-family:var(--serif);font-weight:900;font-size:clamp(64px,13vw,150px);line-height:.9;letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#ffb3c9);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(255,45,111,.55))}
+.gate__logo em{font-style:italic;font-weight:700;padding:0 .06em 0 .14em;margin-left:-.06em;background:linear-gradient(180deg,#f8e3b1,#d8b46a);-webkit-background-clip:text;background-clip:text}
+.gate__meta{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.gate__btn{margin-top:14px;display:inline-flex;align-items:center;gap:12px;padding:17px 30px;border-radius:999px;border:0;cursor:pointer;background:#fff;color:#7a0c35;font:800 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 0 0 0 rgba(255,255,255,.5),0 18px 40px -12px rgba(0,0,0,.6);animation:gpulse 2s ease-out infinite}
+.gate__btn svg{width:18px;height:18px}
+@keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45),0 18px 40px -12px rgba(0,0,0,.6)}100%{box-shadow:0 0 0 22px rgba(255,255,255,0),0 18px 40px -12px rgba(0,0,0,.6)}}
+.gate__hint{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+html.gated,html.gated body{overflow:hidden}
+
 /* music player */
 .player{position:fixed;left:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:60;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow);max-width:calc(100vw - 100px)}
 .player button{flex:none;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--crimson-2),var(--crimson-3));box-shadow:0 8px 18px -6px var(--crimson-glow)}
@@ -409,6 +425,14 @@ footer{margin-top:clamp(72px,10vw,130px);background:#08040600;border-top:1px sol
 </style>
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-label="Открыть выпуск">
+  <div class="gate__k">Редакция штата San Andreas</div>
+  <div class="gate__logo">LV <em>News</em></div>
+  <div class="gate__meta">Выпуск №69 · 29.11.2026</div>
+  <button class="gate__btn" type="button" id="gateBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Открыть выпуск</button>
+  <div class="gate__hint">Со звуком · David Guetta, Kid Cudi — Memories</div>
+</div>
+<script>document.documentElement.classList.add('gated');</script>
 <div class="progress" id="progress"></div>
 
 <!-- ============ HERO ============ -->
@@ -896,14 +920,20 @@ footer{margin-top:clamp(72px,10vw,130px);background:#08040600;border-top:1px sol
   function runPoll(){var c=2*Math.PI*50;arc.style.strokeDasharray=(c*0.9999)+' '+c;pb.querySelectorAll('.bar__fill').forEach(function(f){f.style.width=f.dataset.w+'%';});}
   if('IntersectionObserver' in window&&!reduce){var po=new IntersectionObserver(function(es){if(es[0].isIntersecting){runPoll();po.disconnect();}},{threshold:.3});po.observe(pb);}else{runPoll();}
 
-  // music: 10% volume, autoplay; if the browser blocks it, start on first interaction
+  // music: 5% volume, autoplay; if the browser blocks it, start on first interaction
   var au=document.getElementById('music'),pl=document.getElementById('player'),pb2=document.getElementById('playBtn'),ic=document.getElementById('playIcon'),hint=document.getElementById('trackHint'),userOff=false;
-  au.volume=0.1;
+  au.volume=0.05;
   au.addEventListener('error',function(){pl.hidden=true;});
   function ui(on){pl.classList.toggle('playing',on);if(on)pl.classList.remove('nudge');ic.setAttribute('d',on?'M4 2.5h3v11H4zm5 0h3v11H9z':'M4 2.5v11l9-5.5z');pb2.setAttribute('aria-label',on?'Выключить музыку':'Включить музыку');hint.textContent=on?'Играет в выпуске':'Нажмите, чтобы включить';}
-  function start(){au.volume=0.1;var p=au.play();if(p&&p.then)p.then(function(){ui(true)}).catch(function(){ui(false);pl.classList.add('nudge')});else ui(true);}
+  function start(){au.volume=0.05;var p=au.play();if(p&&p.then)p.then(function(){ui(true)}).catch(function(){ui(false);pl.classList.add('nudge')});else ui(true);}
   pb2.addEventListener('click',function(e){e.stopPropagation();if(au.paused){userOff=false;start();}else{userOff=true;au.pause();ui(false);}});
-  start();
+  var gate=document.getElementById('gate');
+  function openGate(){if(gate.classList.contains('out'))return;gate.classList.add('out');document.documentElement.classList.remove('gated');}
+  gate.addEventListener('click',function(){start();openGate();});
+  addEventListener('keydown',function(e){if(!gate.classList.contains('out')&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();start();openGate();}});
+  // if the browser allows autoplay, skip the gate entirely
+  au.volume=0.05;var tp=au.play();
+  if(tp&&tp.then){tp.then(function(){ui(true);openGate();}).catch(function(){ui(false);});}else{ui(true);openGate();}
   function first(e){if(e&&e.target&&e.target.closest&&e.target.closest('#player'))return;if(au.paused&&!userOff)start();['pointerdown','keydown','touchend'].forEach(function(t){removeEventListener(t,first,true)});}
   ['pointerdown','keydown','touchend'].forEach(function(t){addEventListener(t,first,true)});
 
